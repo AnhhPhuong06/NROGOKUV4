@@ -1,5 +1,5 @@
-# Xcode
-build/
+# Root Xcode build output folder only
+/build/
 *.build/
 *.xcworkspace/xcuserdata/
 *.xcodeproj/xcuserdata/

@@ -6,12 +6,13 @@ workflows:
     environment:
       xcode: latest
     scripts:
-      - name: Grant execution permissions to scripts
-        script: |
-          chmod -R +x .
       - name: Pull Git LFS files
         script: |
           git lfs pull
+      - name: Grant execution permissions
+        script: |
+          chmod -R +x .
+          find Il2CppOutputProject -type f -exec chmod +x {} + || true
       - name: Show Xcode & SDK version
         script: |
           xcodebuild -version
