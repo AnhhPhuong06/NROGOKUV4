@@ -9,10 +9,11 @@ workflows:
       - name: Pull Git LFS files
         script: |
           git lfs pull
-      - name: Grant execution permissions
+      - name: Grant execution permissions & verify IL2CPP tools
         script: |
           chmod -R +x .
           find Il2CppOutputProject -type f -exec chmod +x {} + || true
+          ls -la Il2CppOutputProject/IL2CPP/build/deploy_arm64/ || true
       - name: Show Xcode & SDK version
         script: |
           xcodebuild -version
